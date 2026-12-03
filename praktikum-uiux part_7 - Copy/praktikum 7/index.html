@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penilaian Mahasiswa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: "Times New Roman", serif;
+            background-color: #f4f6f9;
+            color: #111;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 35px;
+            background-color: white;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #111;
+        }
+
+        .garis {
+            border: none;
+            border-top: 2px solid #333;
+            margin: 20px 0;
+        }
+
+        .subjudul {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-family: "Times New Roman", serif;
+            font-size: 17px;
+            border: 1px solid #999;
+            border-radius: 3px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 1px solid #1764b0;
+        }
+
+        button {
+            padding: 11px 25px;
+            background-color: #075bab;
+            color: white;
+            border: none;
+            font-family: "Times New Roman", serif;
+            font-size: 17px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        button:hover {
+            background-color: #034681;
+        }
+
+        #outputHasil {
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 19px;
+            font-weight: bold;
+            border-left: 4px solid #1764b0;
+            background-color: #d5e1f0;
+            display: none;
+        }
+
+        .judul-tabel {
+            margin-top: 40px;
+            font-size: 21px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            border-top: 2px solid #477fca;
+            border-bottom: 2px solid #477fca;
+        }
+
+        td {
+            padding: 12px;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #d5e1f0;
+        }
+
+        tbody tr:last-child {
+            border-bottom: 2px solid #477fca;
+        }
+
+        .lulus {
+            color: green;
+            font-weight: bold;
+        }
+
+        .tidak-lulus {
+            color: red;
+            font-weight: bold;
+        }
+
+        .btn-hapus {
+            background-color: #dc3545;
+            padding: 7px 15px;
+            font-size: 15px;
+        }
+
+        .btn-hapus:hover {
+            background-color: #a71d2a;
+        }
+
+        .keterangan {
+            margin-top: 35px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <hr class="garis">
+
+    <div class="subjudul">
+        Praktikum 7: Javascript Function, DOM, dan Event
+    </div>
+
+    <hr class="garis">
+
+    <div class="form-group">
+        <label for="inputNama">Nama Mahasiswa</label>
+        <input
+            type="text"
+            id="inputNama"
+            placeholder="Masukkan nama mahasiswa"
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="inputNilai">Input Nilai (0-100)</label>
+        <input
+            type="number"
+            id="inputNilai"
+            min="0"
+            max="100"
+            placeholder="Masukkan nilai"
+        >
+    </div>
+
+    <button id="btnProses" type="button">
+        Proses Nilai
+    </button>
+
+    <p id="outputHasil"></p>
+
+
+    <!-- Tabel hasil penilaian -->
+
+    <h3 class="judul-tabel">
+        Hasil Penilaian Mahasiswa
+    </h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Mahasiswa</th>
+                    <th>Nilai</th>
+                    <th>Hasil Penilaian</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="daftarMahasiswa">
+
+                <!-- Data mahasiswa akan ditambahkan di sini -->
+
+            </tbody>
+        </table>
+    </div>
+
+
+    <div class="keterangan">
+        <h3>Aturan Penggunaan</h3>
+
+        <p>
+            1. Masukkan nama mahasiswa pada kolom nama.
+        </p>
+
+        <p>
+            2. Masukkan nilai antara 0 sampai 100.
+        </p>
+
+        <p>
+            3. Klik tombol Proses Nilai untuk menambahkan hasil ke tabel.
+        </p>
+
+        <p>
+            4. Nilai minimal 60 dinyatakan Lulus.
+        </p>
+
+        <p>
+            5. Klik tombol Hapus untuk menghapus data mahasiswa.
+        </p>
+
+        <center>
+            <h3>-- Selamat Mencoba --</h3>
+        </center>
+    </div>
+
+</div>
+
+
+<script>
+
+    // Function untuk menentukan status kelulusan
+    function tentukanStatus(nilai) {
+        return nilai >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+
+    // Event ketika tombol Proses Nilai diklik
+    document.getElementById("btnProses")
+        .addEventListener("click", function () {
+
+        const nama = document
+            .getElementById("inputNama")
+            .value.trim();
+
+        const nilaiRaw = document
+            .getElementById("inputNilai")
+            .value.trim();
+
+        const output = document
+            .getElementById("outputHasil");
+
+        const daftarMahasiswa = document
+            .getElementById("daftarMahasiswa");
+
+
+        // Menampilkan output
+        output.style.display = "block";
+
+
+        // Validasi nama
+        if (nama === "") {
+            output.textContent = "Pesan: nama wajib diisi";
+            output.style.color = "red";
+            return;
+        }
+
+
+        // Validasi nilai kosong
+        if (nilaiRaw === "") {
+            output.textContent = "Pesan: nilai wajib diisi";
+            output.style.color = "red";
+            return;
+        }
+
+
+        // Mengubah nilai menjadi angka
+        const nilai = Number(nilaiRaw);
+
+
+        // Validasi nilai 0-100
+        if (
+            !Number.isFinite(nilai) ||
+            nilai < 0 ||
+            nilai > 100
+        ) {
+            output.textContent = "Pesan: nilai harus 0-100";
+            output.style.color = "red";
+            return;
+        }
+
+
+        // Menentukan status kelulusan
+        const status = tentukanStatus(nilai);
+
+
+        // Membuat baris tabel baru
+        const baris = document.createElement("tr");
+
+
+        // Kolom nama
+        const kolomNama = document.createElement("td");
+        kolomNama.textContent = nama;
+
+
+        // Kolom nilai
+        const kolomNilai = document.createElement("td");
+        kolomNilai.textContent = nilai;
+
+
+        // Kolom hasil penilaian
+        const kolomHasil = document.createElement("td");
+        kolomHasil.textContent = nama + " — " + nilai + " — " + status;
+
+        if (status === "Lulus") {
+            kolomHasil.classList.add("lulus");
+        } else {
+            kolomHasil.classList.add("tidak-lulus");
+        }
+
+
+        // Kolom aksi
+        const kolomAksi = document.createElement("td");
+
+        const tombolHapus = document.createElement("button");
+        tombolHapus.textContent = "Hapus";
+        tombolHapus.classList.add("btn-hapus");
+
+
+        // Event untuk menghapus baris
+        tombolHapus.addEventListener("click", function () {
+            baris.remove();
+        });
+
+
+        // Memasukkan tombol ke kolom aksi
+        kolomAksi.appendChild(tombolHapus);
+
+
+        // Memasukkan semua kolom ke baris
+        baris.appendChild(kolomNama);
+        baris.appendChild(kolomNilai);
+        baris.appendChild(kolomHasil);
+        baris.appendChild(kolomAksi);
+
+
+        // Menambahkan baris ke tabel
+        daftarMahasiswa.appendChild(baris);
+
+
+        // Menampilkan pesan berhasil
+        output.textContent =
+            "Berhasil! Data " + nama + " berhasil ditambahkan.";
+
+        output.style.color = "green";
+
+
+        // Mengosongkan input setelah data ditambahkan
+        document.getElementById("inputNama").value = "";
+        document.getElementById("inputNilai").value = "";
+
+    });
+
+</script>
+
+</body>
+</html>
